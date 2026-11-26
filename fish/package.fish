@@ -19,4 +19,10 @@ function _update
 
     # fish
     fisher update
+
+    for x in codex claude
+	if command_exist $x
+	    $x update
+	end
+    end
 end
