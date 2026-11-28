@@ -2,7 +2,7 @@
 - name: Require the architecture used by the configured deb downloads
   ansible.builtin.assert:
     that: ansible_facts['architecture'] == 'x86_64'
-    fail_msg: The configured Vivaldi and Slack deb downloads require amd64 Ubuntu.
+    fail_msg: The configured desktop app deb downloads require amd64 Ubuntu.
 
 - name: Read the official download page for {{ desktop_app.name }}
   ansible.builtin.uri:

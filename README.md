@@ -27,7 +27,7 @@ ansible-playbook -i localhost, setup/playbook.yml --tags ai-clis
 ansible-playbook -i localhost, setup/playbook.yml --tags terminal --ask-become-pass
 # Meltypeを導入し、入力ソースを英語（US）・日本語（Meltype）に設定
 ansible-playbook -i localhost, setup/playbook.yml --tags meltype --ask-become-pass
-# デスクトップアプリ（amd64）
+# デスクトップアプリ（Vivaldi・Slack・Orca、amd64）
 ansible-playbook -i localhost, setup/playbook.yml --tags desktop-apps --ask-become-pass
 # 導入済みのデスクトップアプリを更新
 ansible-playbook -i localhost, setup/playbook.yml --tags desktop-apps --ask-become-pass \

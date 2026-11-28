@@ -32,6 +32,10 @@ desktop_apps:
     package: slack-desktop
     download_page: https://slack.com/downloads/instructions/linux?build=deb&ddl=1
     deb_pattern: 'https://downloads\.slack-edge\.com/desktop-releases/linux/x64/[0-9.]+/slack-desktop-[0-9.]+-amd64\.deb'
+  - name: Orca
+    package: orca-ide
+    download_page: https://api.github.com/repos/stablyai/orca/releases/latest
+    deb_pattern: 'https://github\.com/stablyai/orca/releases/download/v[0-9.]+/orca-ide_[0-9.]+_amd64\.deb'
 ai_cli_installers:
   - name: codex
     url: https://chatgpt.com/codex/install.sh
