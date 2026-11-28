@@ -1,6 +1,5 @@
 [tools]
 cargo-binstall = "latest"
-"cargo:alacritty" = "latest"
 delta = "latest"
 dust = "latest"
 eza = "latest"

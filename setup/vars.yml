@@ -17,6 +17,8 @@ source_code_pro_files:
     sha256: 4ac3c1eac3bdeb6f112b4ade768a5982c69cbc572a8e759d9ab1abf3e81d21a5
   - name: LICENSE.txt
     sha256: 9d97398e252a50bedebf67240d7946e50b092be06a1a1b1ba0d131ddc023010e
+# true: GUI関連（フォント・Alacritty・デスクトップアプリ・GNOME設定・Meltype）を省く
+server: false
 install_rust_tools: false
 install_docker: true
 set_fish_login_shell: true
@@ -58,15 +60,10 @@ system_packages:
   - cmake
   - curl
   - fish
-  - fontconfig
   - git
   - git-lfs
   - gnupg
-  - libfontconfig1-dev
-  - libfreetype6-dev
   - libssl-dev
-  - libxcb-xfixes0-dev
-  - libxkbcommon-dev
   - ninja-build
   - pkg-config
   - python3-dev
@@ -75,3 +72,10 @@ system_packages:
   - vim
   - wget
   - xz-utils
+# Needed only for the font cache and building Alacritty.
+desktop_system_packages:
+  - fontconfig
+  - libfontconfig1-dev
+  - libfreetype6-dev
+  - libxcb-xfixes0-dev
+  - libxkbcommon-dev

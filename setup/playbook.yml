@@ -34,6 +34,7 @@
       tags: [system]
     - name: Install Source Code Pro for Powerline
       ansible.builtin.import_tasks: tasks/fonts.yml
+      when: not server | bool
       tags: [fonts]
     - name: Link configuration files
       ansible.builtin.import_tasks: tasks/dotfiles.yml
@@ -53,11 +54,13 @@
       tags: [fish]
     - name: Install desktop applications from official deb downloads
       ansible.builtin.import_tasks: tasks/desktop-apps.yml
-      when: install_desktop_apps | bool
+      when: install_desktop_apps | bool and not server | bool
       tags: [desktop-apps]
     - name: Configure Alacritty as the default terminal
       ansible.builtin.import_tasks: tasks/terminal.yml
+      when: not server | bool
       tags: [terminal]
     - name: Install Meltype and configure English and Japanese input sources
       ansible.builtin.import_tasks: tasks/meltype.yml
+      when: not server | bool
       tags: [meltype]

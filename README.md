@@ -1,6 +1,6 @@
 # dotfiles
 
-Ubuntu用のdotfiles。AnsibleでOSと設定を整え、開発ツールは[mise](https://mise.jdx.dev/)で管理します。
+Ubuntu（デスクトップ・サーバ）用のdotfiles。AnsibleでOSと設定を整え、開発ツールは[mise](https://mise.jdx.dev/)で管理します。
 
 ## セットアップ
 
@@ -17,6 +17,12 @@ ansible-playbook -i localhost, setup/playbook.yml --ask-become-pass
 - 鍵がなければSSH鍵を生成し、パスフレーズを対話入力します（[SSH鍵とGitHub](#ssh鍵とgithub)）。
 - 完了後はログインし直して、fishとDockerグループを反映します。
 
+サーバでは`-e server=true`を付けると、GUI関連（フォント・Alacritty・デスクトップアプリ・GNOMEの設定・Meltype）を省きます。
+
+```bash
+ansible-playbook -i localhost, setup/playbook.yml --ask-become-pass -e server=true
+```
+
 内容とオプションは[playbook](setup/playbook.yml)・[変数](setup/vars.yml)・[miseの設定](mise/config.toml)を参照してください。
 
 ## 一部だけ実行する
@@ -30,7 +36,7 @@ ansible-playbook -i localhost, setup/playbook.yml --ask-become-pass
 | `system` | OSパッケージ | ✓ |
 | `fonts` | Source Code Pro for Powerline（fontconfigが必要） | |
 | `dotfiles` | 設定ファイルのリンク | |
-| `mise` | miseと開発ツール（`dotfiles`と併用） | |
+| `mise` | miseと開発ツール（`dotfiles`と併用。サーバ以外ではAlacrittyも） | |
 | `docker` | Docker Engine | ✓ |
 | `ai-clis` | Codex CLI・Claude Code CLI | |
 | `fish` | fishとプラグイン | ✓ |

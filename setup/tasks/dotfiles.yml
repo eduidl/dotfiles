@@ -15,7 +15,7 @@
     src: "{{ dotfiles_dir }}/{{ item }}"
     dest: "{{ user_home }}/.config/{{ item }}"
     state: link
-  loop: [alacritty, git]
+  loop: "{{ ['git'] + ([] if server | bool else ['alacritty']) }}"
 
 - name: Inspect the mise configuration directory
   ansible.builtin.stat:

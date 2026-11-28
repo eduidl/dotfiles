@@ -6,6 +6,13 @@
     state: link
   when: install_rust_tools | bool
 
+- name: Enable desktop tools
+  ansible.builtin.file:
+    src: "{{ dotfiles_dir }}/mise/optional/desktop.toml"
+    dest: "{{ user_home }}/.config/mise/conf.d/desktop.toml"
+    state: link
+  when: not server | bool
+
 - name: Check for mise
   ansible.builtin.stat:
     path: "{{ mise_bin }}"
