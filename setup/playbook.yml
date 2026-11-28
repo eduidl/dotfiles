@@ -26,9 +26,9 @@
       when: ansible_become_exe is not defined
       tags: [always]
   tasks:
-    - name: Generate SSH keys on request
+    - name: Generate missing SSH keys
       ansible.builtin.import_tasks: tasks/ssh-keys.yml
-      tags: [never, ssh-keys]
+      tags: [ssh-keys]
     - name: Install OS packages
       ansible.builtin.import_tasks: tasks/system.yml
       tags: [system]
