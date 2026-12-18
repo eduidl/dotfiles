@@ -7,7 +7,7 @@
 
 - name: Generate each missing SSH key
   ansible.builtin.include_tasks: ssh-key.yml
-  loop: [id_ed25519, id_ed25519_github]
+  loop: [id_ed25519]
   loop_control:
     loop_var: ssh_key_name
 

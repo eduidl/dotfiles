@@ -82,27 +82,27 @@ Meltypeは[公式APTリポジトリ](https://github.com/yksr-melt/Meltype/blob/m
 
 ## SSH鍵とGitHub
 
-SSH接続用（`id_ed25519`）とGitHub認証用（`id_ed25519_github`）に別々の鍵を作ります。
+GitHubを含むすべての接続に、1本の鍵（`id_ed25519`）を使います。
 
 - パスフレーズを空にする場合は、入力と確認でそれぞれEnterを押します。パスフレーズのない秘密鍵は、ファイルを入手されるとそのまま使われます。
 - 生成中、パスフレーズは同じマシンの他のユーザーからプロセス引数として見える可能性があります。
 - 秘密鍵（`.pub`が付かないファイル）は共有しないでください。
-- gitは[git/personal](git/personal)の`core.sshCommand`でGitHub用の鍵を使うので、`~/.ssh/config`の設定は不要です。
+- sshが既定で`id_ed25519`を使うので、`~/.ssh/config`の設定は不要です。
 
-公開鍵をGitHubに登録します。対話画面で`~/.ssh/id_ed25519_github.pub`を選びます。
+公開鍵をGitHubに登録します。対話画面で`~/.ssh/id_ed25519.pub`を選びます。
 
 ```bash
 gh auth login --git-protocol ssh --web
 ```
 
-CLIで登録できない場合は、`cat ~/.ssh/id_ed25519_github.pub`の内容を
+CLIで登録できない場合は、`cat ~/.ssh/id_ed25519.pub`の内容を
 [GitHubのSSH鍵設定](https://github.com/settings/keys)の「New SSH key」から認証用として登録します。
 
-最後に`ssh -i ~/.ssh/id_ed25519_github -o IdentitiesOnly=yes -T git@github.com`で確認します。初回はホスト鍵の指紋を
+最後に`ssh -T git@github.com`で確認します。初回はホスト鍵の指紋を
 [GitHubの公開指紋](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)と照合してください。
 成功してもシェルは提供されないため、終了コードは1になります。
 
-ほかのホストには`~/.ssh/id_ed25519.pub`を登録します。
+ほかのホストにも同じ`~/.ssh/id_ed25519.pub`を登録します。
 
 ## 確認
 
