@@ -17,7 +17,7 @@ ansible-playbook -i localhost, setup/playbook.yml --ask-become-pass
 - 鍵がなければSSH鍵を生成し、パスフレーズを対話入力します（[SSH鍵とGitHub](#ssh鍵とgithub)）。
 - 完了後はログインし直して、fishとDockerグループを反映します。
 
-サーバでは`-e server=true`を付けると、GUI関連（フォント・Alacritty・デスクトップアプリ・GNOMEの設定・Meltype）を省きます。
+サーバでは`-e server=true`を付けると、GUI関連（フォント・Alacritty・デスクトップアプリ・GNOMEの設定・Meltype）とSSH鍵の生成を省きます。
 
 ```bash
 ansible-playbook -i localhost, setup/playbook.yml --ask-become-pass -e server=true

@@ -28,6 +28,7 @@
   tasks:
     - name: Generate missing SSH keys
       ansible.builtin.import_tasks: tasks/ssh-keys.yml
+      when: not server | bool
       tags: [ssh-keys]
     - name: Install OS packages
       ansible.builtin.import_tasks: tasks/system.yml
